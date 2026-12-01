@@ -28,11 +28,14 @@ COPY yt_dlp_server ./yt_dlp_server
 
 RUN uv sync --locked --no-dev --no-editable
 
-FROM --platform=$BUILDPLATFORM alpine:latest AS ffmpeg-downloader
+FROM --platform=$BUILDPLATFORM python:3.14-slim AS ffmpeg-downloader
 
 WORKDIR /workdir
 
-RUN apk add --no-cache curl xz
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    xz-utils \
+    && rm -rf /var/lib/apt/lists/*
 
 ARG TARGETARCH
 RUN arch="${TARGETARCH:-amd64}" && \
