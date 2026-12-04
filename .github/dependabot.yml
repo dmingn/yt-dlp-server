@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      minor-and-patch:
+      minor-patch-updates:
         patterns:
           - "*"
         update-types:
@@ -16,7 +16,7 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      minor-and-patch:
+      minor-patch-updates:
         patterns:
           - "*"
         update-types:
@@ -24,10 +24,28 @@ updates:
           - "patch"
         exclude-patterns:
           - "yt-dlp*"
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-patch-updates:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      minor-patch-updates:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "npm"
     directory: "/ui"
     schedule:
@@ -37,7 +55,7 @@ updates:
         update-types:
           - "version-update:semver-major"
     groups:
-      minor-and-patch:
+      minor-patch-updates:
         patterns:
           - "*"
         update-types:
