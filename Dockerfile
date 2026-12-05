@@ -28,7 +28,7 @@ COPY yt_dlp_server ./yt_dlp_server
 
 RUN uv sync --locked --no-dev --no-editable
 
-FROM --platform=$BUILDPLATFORM python:3.14-slim AS ffmpeg-downloader
+FROM --platform=$BUILDPLATFORM python:3.15-slim AS ffmpeg-downloader
 
 WORKDIR /workdir
 
@@ -47,7 +47,7 @@ RUN arch="${TARGETARCH:-amd64}" && \
     mkdir -p /workdir/ffmpeg && \
     curl -fsSL "https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-${ffmpeg_flavor}-gpl.tar.xz" | tar -Jxf - -C /workdir/ffmpeg --strip-components=1
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 RUN groupadd -g 1000 appgroup && \
     useradd -m -u 1000 -g appgroup appuser && \
