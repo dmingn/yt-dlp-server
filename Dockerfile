@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM ghcr.io/pnpm/pnpm:11 AS ui-builder
+FROM --platform=$BUILDPLATFORM ghcr.io/pnpm/pnpm:12 AS ui-builder
 
 RUN pnpm runtime set node 22 -g
 
